@@ -1,9 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap");
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap');
+@import 'tailwindcss';
 
 :root {
-  --font-inter: "Inter";
-  --font-roboto: "Roboto";
+  --font-inter: 'Inter';
+  --font-roboto: 'Roboto';
 }
 /* ============================================================
    TASKLY — DESIGN TOKENS (Tailwind v4)
@@ -179,30 +179,49 @@
   --text-h3-alt--line-height: 1.75rem;
   --text-h3-alt--letter-spacing: 0px;
 
-  --text-4xl: 2.25rem;  --text-4xl--line-height: 2.5rem;
-  --text-3xl: 1.875rem; --text-3xl--line-height: 2.25rem;
-  --text-2xl: 1.5rem;   --text-2xl--line-height: 2rem;
-  --text-xl: 1.25rem;   --text-xl--line-height: 1.75rem;
-  --text-lg: 1.125rem;  --text-lg--line-height: 1.75rem;
-  --text-base: 1rem;    --text-base--line-height: 1.5rem;
-  --text-sm: 0.875rem;  --text-sm--line-height: 1.25rem;
-  --text-xs: 0.75rem;   --text-xs--line-height: 1.125rem;
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.125rem;
 
-  --text-body-lg: 1rem;    --text-body-lg--line-height: 1.5rem;
-  --text-body-md: 0.875rem;--text-body-md--line-height: 1.25rem;
-  --text-body-sm: 0.75rem; --text-body-sm--line-height: 1.125rem;
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5rem;
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.25rem;
+  --text-body-sm: 0.75rem;
+  --text-body-sm--line-height: 1.125rem;
 
-  --text-label-lg: 1rem;    --text-label-lg--line-height: 1.5rem;
-  --text-label-md: 0.875rem;--text-label-md--line-height: 1.25rem;
-  --text-label-sm: 0.75rem; --text-label-sm--line-height: 1rem;
+  --text-label-lg: 1rem;
+  --text-label-lg--line-height: 1.5rem;
+  --text-label-md: 0.875rem;
+  --text-label-md--line-height: 1.25rem;
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
 
-  --text-caption: 0.6875rem; --text-caption--line-height: 1rem;
-  --text-micro: 0.625rem;    --text-micro--line-height: 0.9375rem;
-  --text-micro-sm: 0.5625rem;--text-micro-sm--line-height: 0.875rem;
-  --text-micro-xs: 0.5rem;   --text-micro-xs--line-height: 0.75rem;
-  --text-micro-2xs: 0.4375rem;--text-micro-2xs--line-height: 0.65625rem;
-  --text-micro-3xs: 0.25rem; --text-micro-3xs--line-height: normal;
-
+  --text-caption: 0.6875rem;
+  --text-caption--line-height: 1rem;
+  --text-micro: 0.625rem;
+  --text-micro--line-height: 0.9375rem;
+  --text-micro-sm: 0.5625rem;
+  --text-micro-sm--line-height: 0.875rem;
+  --text-micro-xs: 0.5rem;
+  --text-micro-xs--line-height: 0.75rem;
+  --text-micro-2xs: 0.4375rem;
+  --text-micro-2xs--line-height: 0.65625rem;
+  --text-micro-3xs: 0.25rem;
+  --text-micro-3xs--line-height: normal;
 
   /* ----------------------------------------------------------
      BORDER RADIUS
@@ -220,7 +239,8 @@
      ---------------------------------------------------------- */
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 
   /* ----------------------------------------------------------
      SIZING
@@ -250,4 +270,3 @@
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
 }
- 
