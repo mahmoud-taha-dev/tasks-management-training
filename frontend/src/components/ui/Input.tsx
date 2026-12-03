@@ -6,24 +6,29 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
   error?: string;
   hint?: string;
+ labelRight?: React.ReactNode; 
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ label, error, hint, id, className, type, ...props }, ref) => {
+  ({ label, error, hint, id, className, type, labelRight, ...props }, ref) => {
     const [showPassword, setShowPassword] = useState(false);
     const isPassword = type === 'password';
     const inputType = isPassword && showPassword ? 'text' : type;
     const inputId = id ?? props.name;
+    
 
     return (
       <div className="flex flex-col gap-1.5 w-full">
-        {/* الـ Label اتعدل عشان يطابق الـ Figma */}
-        <label
-          htmlFor={inputId}
-          className="text-[11px] font-bold text-[#434654] leading-[16px] ml-1"
-        >
-          {label}
-        </label>
+    
+         <div className="flex items-center justify-between ml-1">
+          <label
+            htmlFor={inputId}
+            className="text-[11px] font-bold text-[#434654] leading-[16px]"
+          >
+            {label}
+          </label>
+          {labelRight && <div>{labelRight}</div>}
+        </div>
 
         <div className="relative">
             <input
