@@ -7,9 +7,10 @@ interface LogoProps {
   size?: 'sm' | 'md' | 'lg';
 }
 
+// Use text-h3 for the default md size to match Figma perfectly
 const sizeClasses = {
   sm: { icon: 'h-6 w-6', text: 'text-lg' },
-  md: { icon: 'h-8 w-8', text: 'text-xl' },
+  md: { icon: 'h-8 w-8', text: 'text-h3' }, // Changed to text-h3
   lg: { icon: 'h-10 w-10', text: 'text-2xl' },
 };
 
@@ -33,7 +34,7 @@ export function Logo({ className, showText = true, size = 'md' }: LogoProps) {
       {showText && (
         <span
           className={cn(
-            'font-bold tracking-tight text-primary-active', // This keeps the text #001848
+            'font-bold tracking-tight text-primary-active',  
             sizeClasses[size].text
           )}
         >

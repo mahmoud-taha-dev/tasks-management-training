@@ -90,12 +90,11 @@ export default function LoginPage() {
             placeholder="Enter your password"
             error={errors.password?.message}
             labelRight={
-              <button 
-                type="button" 
-                className="text-[11px] font-bold text-primary-hover hover:underline leading-[16px]"
-              >
-                Forgot?
-              </button>
+           
+
+              <Link to="/forgot-password" className="text-[11px] font-bold text-primary-hover hover:underline leading-[16px]">
+  Forgot?
+</Link>
             }
             {...register('password')}
           />

@@ -9,6 +9,8 @@ import { Select } from '../components/ui/Select';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { supabase } from '../lib/supabase';
+import { Logo } from '../components/shared/Logo';
+import { Header } from '../components/shared/Header';
  
 
 export default function SignUpPage() {
@@ -35,7 +37,7 @@ export default function SignUpPage() {
 
   const passwordValue = watch('password', '');
 
-  // شروط الباسورد
+
   const hasMinLength = passwordValue.length >= 8;
   const hasUppercase = /[A-Z]/.test(passwordValue);
   const hasLowercase = /[a-z]/.test(passwordValue);
@@ -58,7 +60,7 @@ async function onSubmit(values: SignUpFormValues) {
     },
   });
 
-  // 👇 تحقق هنا
+ 
   console.log('SignUp Data:', data);
   console.log('Saved Metadata:', data.user?.user_metadata);
 
@@ -74,7 +76,7 @@ async function onSubmit(values: SignUpFormValues) {
       <div
         className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${
           met
-            ? 'border-success bg-white text-success'
+            ? 'border-success bg-primary-subtle text-success'
             : 'border-text-muted bg-transparent text-transparent'
         }`}
       >
@@ -86,34 +88,29 @@ async function onSubmit(values: SignUpFormValues) {
     </div>
   );
 
-  return (
-    <div className="bg-white sm:bg-background-subtle relative flex min-h-screen items-center justify-center px-4 py-8 sm:py-12">
+ 
+return (
+    <div className="bg-white sm:bg-background-subtle min-h-screen flex flex-col items-center">
       
-     
-      <div className="absolute top-6 left-6 flex items-center gap-2 sm:top-8 sm:left-8">
-        <img 
-          src="/logo.svg" 
-          alt="Taskly Logo" 
-          className="h-8 w-auto object-contain" 
-        />
-        <span className="text-xl font-bold tracking-tight text-primary-active">
-          TASKLY
-        </span>
-      </div>
+      {/* The new Header */}
+      <Header />
 
-     
-    <Card className="w-full max-w-[576px] px-2 sm:px-12 sm:py-12 rounded-lg shadow-none sm:shadow-lg border-0 overflow-hidden bg-white">
+      {/* 
+        pt-20: Pushes the form down so the Header doesn't cover it.
+        mt-8 / sm:mt-0: Adjusts the spacing on mobile.
+      */}
+      <div className="w-full max-w-[576px] flex flex-col gap-[26px] mt-20 sm:mt-24 px-4">
         
-          
-      <div className="mb-8 flex flex-col items-center text-center">
-  <h1 className="text-h2 text-foreground font-bold">
-    Create your workspace
-  </h1>
-  {/* العرض هنا سيأخذ نفس عرض العنوان تلقائياً */}
-  <p className="text-text-tertiary mt-2 text-body-sm max-w-full ">
-    Join the editorial approach to task management.
-  </p>
-</div>
+        <Card className="w-full px-6 py-10 sm:px-12 sm:py-12 rounded-lg shadow-lg border-0 bg-white">
+        
+        <div className="mb-8 flex flex-col items-center text-center">
+          <h1 className="text-[30px] leading-[36px] tracking-[-0.4px] font-semibold text-primary-active">
+            Create your workspace
+          </h1>
+          <p className="text-text-tertiary mt-2 text-body-sm max-w-full">
+            Join the editorial approach to task management.
+          </p>
+        </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
           
@@ -202,5 +199,8 @@ async function onSubmit(values: SignUpFormValues) {
         </div>
       </Card>
     </div>
+      </div>
+   
+
   );
 }
