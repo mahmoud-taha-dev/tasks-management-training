@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap');
+@import 'tailwindcss';
+
+:root {
+  --font-inter: 'Inter';
+  --font-roboto: 'Roboto';
+}
+/* ============================================================
+   TASKLY — DESIGN TOKENS (Tailwind v4)
+   ============================================================ */
+
+@theme {
+  /* ----------------------------------------------------------
+     COLORS — BRAND / PRIMARY
+     ---------------------------------------------------------- */
+  --color-primary: #0052cc;
+  --color-primary-hover: #003d9b;
+  --color-primary-active: #001848;
+  --color-primary-bright: #0c56d0;
+  --color-primary-soft: #b2c5ff;
+  --color-primary-tint: #cdddff;
+  --color-primary-light: #d7e2ff;
+  --color-primary-sky: #dae2ff;
+  --color-primary-ice: #d6e3ff;
+  --color-primary-lighter: #e0e8ff;
+  --color-primary-subtle: #e8edff;
+  --color-primary-surface: #f1f3ff;
+  --color-primary-foreground: #ffffff;
+  --color-neutral-50: #fafafa;
+
+  /* SECONDARY */
+  --color-secondary: #f1f3ff;
+  --color-secondary-hover: #e8edff;
+  --color-secondary-active: #dae2ff;
+  --color-secondary-foreground: #041b3c;
+
+  /* NEUTRAL / INK / SURFACE */
+  --color-navy: #041b3c;
+  --color-navy-900: #091c35;
+  --color-slate-950: #020617;
+  --color-slate-900: #0f172a;
+
+  --color-background: #ffffff;
+  --color-background-subtle: #f9f9ff;
+  --color-background-alt: #fafafa;
+  --color-surface: #f0f1f5;
+  --color-surface-muted: #f0f0f0;
+
+  --color-foreground: #041b3c;
+  --color-text-primary: #222529;
+  --color-text-secondary: #434654;
+  --color-text-tertiary: #4f5f7b;
+  --color-text-steel: #51617e;
+  --color-text-muted: #64748b;
+  --color-text-subtle: #6b7280;
+  --color-muted-foreground: #737685;
+  --color-text-placeholder: #8c97a7;
+  --color-text-disabled: #94a3b8;
+
+  --color-muted: #f1f3ff;
+  --color-card: #ffffff;
+  --color-card-foreground: #041b3c;
+
+  --color-border: #c3c6d6;
+  --color-border-strong: #cbd5e1;
+  --color-border-muted: #c1c1c1;
+  --color-border-subtle: #e2e8f0;
+  --color-input: #c3c6d6;
+  --color-ring: #0052cc;
+
+  /* STATUS */
+  --color-success: #006844;
+  --color-success-hover: #005235;
+  --color-success-dark: #004e32;
+  --color-success-deep: #002113;
+  --color-success-mint: #65dca4;
+  --color-success-light: #82f9be;
+  --color-success-foreground: #ffffff;
+
+  --color-error: #ba1a1a;
+  --color-error-dark: #93000a;
+  --color-error-light: #ffdad6;
+  --color-error-foreground: #ffffff;
+
+  --color-warning: #f1c21b;
+  --color-warning-light: #fef7e0;
+  --color-warning-foreground: #041b3c;
+
+  --color-info: #0c56d0;
+  --color-info-light: #e8edff;
+  --color-info-foreground: #ffffff;
+
+  /* SIDEBAR */
+  --color-sidebar: #041b3c;
+  --color-sidebar-foreground: #f9f9ff;
+  --color-sidebar-hover: #091c35;
+  --color-sidebar-active: #003d9b;
+  --color-sidebar-muted: #94a3b8;
+
+  /* ALPHA / OVERLAYS */
+  --color-navy-70: rgb(4 27 60 / 0.7);
+  --color-navy-60: rgb(4 27 60 / 0.6);
+  --color-navy-40: rgb(4 27 60 / 0.4);
+  --color-navy-30: rgb(4 27 60 / 0.3);
+  --color-navy-20: rgb(4 27 60 / 0.2);
+
+  --color-secondary-ink-80: rgb(67 70 84 / 0.8);
+  --color-secondary-ink-70: rgb(67 70 84 / 0.7);
+  --color-secondary-ink-60: rgb(67 70 84 / 0.6);
+  --color-secondary-ink-50: rgb(67 70 84 / 0.5);
+  --color-secondary-ink-40: rgb(67 70 84 / 0.4);
+
+  --color-tertiary-ink-60: rgb(79 95 123 / 0.6);
+  --color-tertiary-ink-50: rgb(79 95 123 / 0.5);
+  --color-muted-ink-60: rgb(115 118 133 / 0.6);
+  --color-muted-ink-40: rgb(115 118 133 / 0.4);
+
+  --color-border-50: rgb(195 198 214 / 0.5);
+  --color-border-30: rgb(195 198 214 / 0.3);
+  --color-border-20: rgb(195 198 214 / 0.2);
+  --color-border-15: rgb(195 198 214 / 0.15);
+  --color-border-10: rgb(195 198 214 / 0.1);
+  --color-border-subtle-50: rgb(226 232 240 / 0.5);
+
+  --color-primary-20: rgb(0 82 204 / 0.2);
+  --color-primary-10: rgb(0 82 204 / 0.1);
+  --color-primary-hover-30: rgb(0 61 155 / 0.3);
+  --color-primary-hover-20: rgb(0 61 155 / 0.2);
+  --color-primary-hover-10: rgb(0 61 155 / 0.1);
+  --color-primary-hover-5: rgb(0 61 155 / 0.05);
+
+  --color-primary-surface-50: rgb(241 243 255 / 0.5);
+  --color-primary-surface-30: rgb(241 243 255 / 0.3);
+  --color-primary-subtle-50: rgb(232 237 255 / 0.5);
+  --color-primary-lighter-30: rgb(224 232 255 / 0.3);
+  --color-primary-sky-20: rgb(218 226 255 / 0.2);
+
+  --color-background-subtle-80: rgb(249 249 255 / 0.8);
+  --color-background-subtle-20: rgb(249 249 255 / 0.2);
+
+  --color-white-70: rgb(255 255 255 / 0.7);
+  --color-white-40: rgb(255 255 255 / 0.4);
+  --color-white-0: rgb(255 255 255 / 0);
+  --color-black-10: rgb(0 0 0 / 0.1);
+  --color-black-0: rgb(0 0 0 / 0);
+
+  --color-error-10: rgb(186 26 26 / 0.1);
+  --color-error-light-20: rgb(255 218 214 / 0.2);
+  --color-error-light-10: rgb(255 218 214 / 0.1);
+
+  --color-success-10: rgb(0 104 68 / 0.1);
+  --color-success-hover-60: rgb(0 82 53 / 0.6);
+  --color-success-hover-10: rgb(0 82 53 / 0.1);
+  --color-success-light-30: rgb(130 249 190 / 0.3);
+
+  /* ----------------------------------------------------------
+     TYPOGRAPHY
+     ---------------------------------------------------------- */
+  --font-sans: var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
+  --font-micro: var(--font-roboto), 'Roboto', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-display-md: 2.25rem;
+  --text-display-md--line-height: 2.5rem;
+  --text-display-md--letter-spacing: -0.5px;
+
+  --text-h1: 1.875rem;
+  --text-h1--line-height: 2.25rem;
+  --text-h1--letter-spacing: -0.4px;
+
+  --text-h2: 1.5rem;
+  --text-h2--line-height: 2rem;
+  --text-h2--letter-spacing: -0.3px;
+
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.75rem;
+  --text-h3--letter-spacing: -0.2px;
+
+  --text-h3-alt: 1.125rem;
+  --text-h3-alt--line-height: 1.75rem;
+  --text-h3-alt--letter-spacing: 0px;
+
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.125rem;
+
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5rem;
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.25rem;
+  --text-body-sm: 0.75rem;
+  --text-body-sm--line-height: 1.125rem;
+
+  --text-label-lg: 1rem;
+  --text-label-lg--line-height: 1.5rem;
+  --text-label-md: 0.875rem;
+  --text-label-md--line-height: 1.25rem;
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
+
+  --text-caption: 0.6875rem;
+  --text-caption--line-height: 1rem;
+  --text-micro: 0.625rem;
+  --text-micro--line-height: 0.9375rem;
+  --text-micro-sm: 0.5625rem;
+  --text-micro-sm--line-height: 0.875rem;
+  --text-micro-xs: 0.5rem;
+  --text-micro-xs--line-height: 0.75rem;
+  --text-micro-2xs: 0.4375rem;
+  --text-micro-2xs--line-height: 0.65625rem;
+  --text-micro-3xs: 0.25rem;
+  --text-micro-3xs--line-height: normal;
+
+  /* ----------------------------------------------------------
+     BORDER RADIUS
+     ---------------------------------------------------------- */
+  --radius-none: 0px;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* ----------------------------------------------------------
+     SHADOWS
+     ---------------------------------------------------------- */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* ----------------------------------------------------------
+     SIZING
+     ---------------------------------------------------------- */
+  --size-navbar: 4rem;
+  --size-sidebar: 16rem;
+  --size-sidebar-collapsed: 4.5rem;
+
+  --size-button-sm: 2rem;
+  --size-button-md: 2.5rem;
+  --size-button-lg: 3rem;
+
+  --size-input-sm: 2rem;
+  --size-input-md: 2.5rem;
+  --size-input-lg: 3rem;
+
+  --size-avatar-sm: 2rem;
+  --size-avatar-md: 2.5rem;
+  --size-avatar-lg: 3rem;
+  --size-avatar-xl: 4rem;
+
+  /* ----------------------------------------------------------
+     TRANSITIONS
+     ---------------------------------------------------------- */
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
