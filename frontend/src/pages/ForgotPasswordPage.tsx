@@ -8,7 +8,10 @@ import { Card } from '../components/ui/Card';
 import { Input } from '../components/ui/Input';
 import { Button } from '../components/ui/Button';
 import { supabase } from '../lib/supabase';
-import { forgotPasswordSchema, type ForgotPasswordFormValues } from '../lib/validations/auth';
+import {
+  forgotPasswordSchema,
+  type ForgotPasswordFormValues,
+} from '../lib/validations/auth';
 
 export default function ForgotPasswordPage() {
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -69,20 +72,23 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="bg-background-subtle relative flex min-h-screen flex-col items-center justify-center px-4 py-8 sm:py-12">
-      {/* Logo */}
-      <div className="absolute top-6 left-6 sm:top-8 sm:left-8 z-10">
-        <Logo />
-      </div>
-
-      <div className="w-full max-w-[448px] flex flex-col gap-[26px] mt-16 sm:mt-0">
-        <Card className="w-full px-6 py-10 sm:px-[41px] sm:py-10 rounded-lg shadow-lg border-0 bg-white z-20">
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-background-subtle px-4 py-8 sm:py-12">
+      <div className="mt-16 flex w-full max-w-[448px] flex-col gap-[26px] sm:mt-0">
+        <Card className="z-20 w-full rounded-lg border-0 bg-white px-6 py-10 shadow-lg sm:px-[41px] sm:py-10">
           <div className="mb-8 flex flex-col gap-1.5 text-left">
-            <h1 className="text-primary-active text-3xl font-bold">Forgot password?</h1>
-            <p className="text-text-secondary text-sm">No worries, we'll send you reset instructions.</p>
+            <h1 className="text-3xl font-bold text-primary-active">
+              Forgot password?
+            </h1>
+            <p className="text-sm text-text-secondary">
+              No worries, we'll send you reset instructions.
+            </p>
           </div>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col" noValidate>
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="flex flex-col"
+            noValidate
+          >
             <div className="mb-6">
               <Input
                 label="Email address"
@@ -94,7 +100,7 @@ export default function ForgotPasswordPage() {
             </div>
 
             {serverError && (
-              <div className="bg-error-light text-error-dark rounded-md p-3 text-body-sm mb-4">
+              <div className="mb-4 rounded-md bg-error-light p-3 text-body-sm text-error-dark">
                 {serverError}
               </div>
             )}
@@ -103,13 +109,16 @@ export default function ForgotPasswordPage() {
               type="submit"
               size="lg"
               isLoading={isSubmitting}
-              className="w-full rounded bg-gradient-to-b from-primary-hover to-primary text-neutral-50 font-bold text-base py-[11px] mb-[23px]"
+              className="mb-[23px] w-full rounded bg-gradient-to-b from-primary-hover to-primary py-[11px] text-base font-bold text-neutral-50"
             >
               Send Reset Link
             </Button>
 
-            <div className="flex items-center justify-center gap-[3px] mt-2">
-              <Link to="/login" className="flex items-center gap-2 text-primary-active text-sm hover:underline">
+            <div className="mt-2 flex items-center justify-center gap-[3px]">
+              <Link
+                to="/login"
+                className="flex items-center gap-2 text-sm text-primary-active hover:underline"
+              >
                 <ArrowLeft size={16} />
                 <span>Back to log in</span>
               </Link>
@@ -118,34 +127,43 @@ export default function ForgotPasswordPage() {
         </Card>
 
         {isSubmitted && (
-          <div className="flex flex-col self-stretch bg-success-light-30 p-4 gap-3 rounded-md">
+          <div className="flex flex-col gap-3 self-stretch rounded-md bg-success-light-30 p-4">
             <div className="flex items-start gap-3">
               {/* Inline SVG matching Figma's solid check icon */}
-              <svg 
-                width="20" 
-                height="20" 
-                viewBox="0 0 20 20" 
-                fill="none" 
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                className="shrink-0 mt-0.5"
+                className="mt-0.5 shrink-0"
               >
-                <circle cx="10" cy="10" r="10" fill="currentColor" className="text-success-hover" />
-                <path 
-                  d="M6 10L9 13L14 7" 
-                  stroke="#82f9be" 
-                  strokeWidth="2" 
-                  strokeLinecap="round" 
+                <circle
+                  cx="10"
+                  cy="10"
+                  r="10"
+                  fill="currentColor"
+                  className="text-success-hover"
+                />
+                <path
+                  d="M6 10L9 13L14 7"
+                  stroke="#82f9be"
+                  strokeWidth="2"
+                  strokeLinecap="round"
                   strokeLinejoin="round"
                 />
               </svg>
 
-              <p className="text-success-hover text-xs leading-5">
-                If an account exists with this email, we've sent a password reset link.
+              <p className="text-xs leading-5 text-success-hover">
+                If an account exists with this email, we've sent a password
+                reset link.
               </p>
             </div>
 
-            <div className="flex justify-between items-center self-stretch pt-[13px] border-t border-solid border-success-hover-10">
-              <span className="text-success-hover text-[11px] font-bold">Didn't receive email?</span>
+            <div className="flex items-center justify-between self-stretch border-t border-solid border-success-hover-10 pt-[13px]">
+              <span className="text-[11px] font-bold text-success-hover">
+                Didn't receive email?
+              </span>
 
               <button
                 type="button"
@@ -153,7 +171,7 @@ export default function ForgotPasswordPage() {
                 disabled={countdown > 0 || isResending}
                 className={`text-[11px] font-bold transition-colors ${
                   countdown > 0 || isResending
-                    ? 'text-success-hover/50 cursor-not-allowed'
+                    ? 'cursor-not-allowed text-success-hover/50'
                     : 'text-primary-active hover:underline'
                 }`}
               >

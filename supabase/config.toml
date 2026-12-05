@@ -1,2 +1,10 @@
 [functions.send-invite-email]
 verify_jwt = true
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/update-password", "http://127.0.0.1:5173/update-password"]
+
+ 
+[inbucket]
+enabled = true
+port = 54324

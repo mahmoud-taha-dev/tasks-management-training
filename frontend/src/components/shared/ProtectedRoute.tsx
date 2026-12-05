@@ -21,7 +21,9 @@ export function ProtectedRoute({ children, requireAuth }: ProtectedRouteProps) {
     });
 
     // 2. Listen for auth changes (login/logout)
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session);
     });
 
@@ -37,9 +39,9 @@ export function ProtectedRoute({ children, requireAuth }: ProtectedRouteProps) {
     );
   }
 
-  // 4. Intercept and redirect logic
+  
   if (requireAuth && !session) {
-    // If page requires login and user is NOT logged in -> Redirect to Login
+
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 

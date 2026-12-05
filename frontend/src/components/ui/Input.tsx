@@ -26,7 +26,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         <div className="ml-1 flex items-center justify-between">
           <label
             htmlFor={inputId}
-            className="text-[11px] font-bold leading-[16px] text-[#434654]"
+            className="text-[11px] leading-[16px] font-bold text-[#434654]"
           >
             {label}
           </label>
@@ -43,8 +43,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
               error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined
             }
             className={cn(
-              'w-full rounded-md bg-primary-light px-4 py-3.5 transition-colors',
-              'text-base font-normal leading-6 text-primary-active',
+              'w-full rounded-md bg-muted px-4 py-3.5 transition-colors',
+              'text-base leading-6 font-normal text-primary-active',
               'placeholder:text-text-placeholder',
               'focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none',
               'disabled:cursor-not-allowed disabled:bg-surface disabled:text-text-disabled',
@@ -81,7 +81,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           <span
             id={`${inputId}-error`}
             role="alert"
-            className="text-[11px] font-medium text-error ml-1"
+            className="ml-1 text-[11px] font-medium text-error"
           >
             {error}
           </span>

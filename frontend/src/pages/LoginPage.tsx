@@ -53,29 +53,24 @@ export default function LoginPage() {
     navigate('/project');
   }
 
-    return (
-    <div className="bg-white sm:bg-[#F9F9FF] relative flex min-h-screen items-center justify-center px-4 py-8 sm:py-12">
-      
-      
-      <div className="absolute top-6 left-6 sm:top-8 sm:left-8 z-10">
-        <Logo />
-      </div>
-
-    
-      <Card className="w-full max-w-[480px] px-4 py-8 sm:px-12 sm:py-12 rounded-lg shadow-none sm:shadow-lg border-0 bg-white z-20">
-        
+  return (
+    <div className="relative flex min-h-screen items-center justify-center bg-white px-4 py-8 sm:bg-[#F9F9FF] sm:py-12">
+      <Card className="z-20 w-full max-w-[480px] rounded-lg border-0 bg-white px-4 py-8 shadow-none sm:px-12 sm:py-12 sm:shadow-lg">
         {/* Header */}
         <div className="mb-8 flex flex-col items-center text-center">
-         <h1 className="text-[24px] leading-[32px] tracking-[-0.3px] font-semibold text-primary-active text-center">
-  Welcome Back
-</h1>
-          <p className="text-text-tertiary mt-2 text-body-sm max-w-full">
+          <h1 className="text-center text-[24px] leading-[32px] font-semibold tracking-[-0.3px] text-primary-active">
+            Welcome Back
+          </h1>
+          <p className="mt-2 max-w-full text-body-sm text-text-tertiary">
             Please enter your details to access your workspace.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
-          
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="space-y-6"
+          noValidate
+        >
           <Input
             label="Email"
             type="email"
@@ -90,11 +85,12 @@ export default function LoginPage() {
             placeholder="Enter your password"
             error={errors.password?.message}
             labelRight={
-           
-
-              <Link to="/forgot-password" className="text-[11px] font-bold text-primary-hover hover:underline leading-[16px]">
-  Forgot?
-</Link>
+              <Link
+                to="/forgot-password"
+                className="text-[11px] leading-[16px] font-bold text-primary-hover hover:underline"
+              >
+                Forgot?
+              </Link>
             }
             {...register('password')}
           />
@@ -104,7 +100,7 @@ export default function LoginPage() {
           </div>
 
           {serverError && (
-            <div className="bg-error-light text-error-dark rounded-md p-3 text-body-sm">
+            <div className="rounded-md bg-error-light p-3 text-body-sm text-error-dark">
               {serverError}
             </div>
           )}
@@ -124,9 +120,9 @@ export default function LoginPage() {
           <span className="text-body-sm text-text-secondary">
             Don't have an account?
           </span>
-          <Link 
-            to="/sign-up" 
-            className="text-body-sm text-primary-active font-bold hover:underline"
+          <Link
+            to="/sign-up"
+            className="text-body-sm font-bold text-primary-active hover:underline"
           >
             Sign Up
           </Link>
