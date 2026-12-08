@@ -402,7 +402,7 @@ Updates an existing project's name and/or description by project ID.
 
 Returns the projects where the authenticated user has a membership record (Owner, Admin, Member, or Viewer). The function derives the user ID from the access token using `auth.uid()`; the client must not send a `user_id`. Results are ordered by most recently updated project first.
 
-**`GET`** `/rest/v1/rpc/get_projects`
+**`GET`** `/rest/v1/projects`
 
 #### Headers
 
