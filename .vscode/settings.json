@@ -1,0 +1,11 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "tailwindCSS.experimental.configFile": "src/index.css",
+  "editor.quickSuggestions": {
+    "strings": "on"
+  },
+   "files.associations": {
+    "*.css": "tailwindcss"
+  }
+}
