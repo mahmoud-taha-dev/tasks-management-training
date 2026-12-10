@@ -11,7 +11,7 @@ export const DEPARTMENTS = [
   'Design',
   'QA',
   'Product',
-] as const;
+] as const; 
 
 export const signUpSchema = z
   .object({
@@ -21,9 +21,13 @@ export const signUpSchema = z
       .min(3, 'Name must be at least 3 characters')
       .max(50, 'Name must be at most 50 characters')
       .regex(NAME_REGEX, 'Name may only contain letters and single spaces'),
+<<<<<<< Updated upstream
    department: z.enum(DEPARTMENTS, {
   error: () => ({ message: 'Please select a department' }),
 }),
+=======
+    jobTitle: z.string().optional(), // Changed from department
+>>>>>>> Stashed changes
     email: z.string().trim().email('Please enter a valid email address'),
     password: z
       .string()

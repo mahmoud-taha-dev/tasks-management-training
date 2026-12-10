@@ -8,7 +8,7 @@ import { Button } from '../components/ui/Button';
 import { Checkbox } from '../components/ui/Checkbox';
 import { Card } from '../components/ui/Card';
 import { supabase } from '../lib/supabase';
-import { Logo } from '../components/shared/Logo';
+ 
 
 export default function LoginPage() {
   const navigate = useNavigate();
