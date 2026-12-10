@@ -26,8 +26,8 @@
   --color-primary-subtle: #e8edff;
   --color-primary-surface: #f1f3ff;
   --color-primary-foreground: #ffffff;
-    --color-neutral-50: #fafafa;
- 
+  --color-neutral-50: #fafafa;
+
   /* SECONDARY */
   --color-secondary: #f1f3ff;
   --color-secondary-hover: #e8edff;
@@ -56,8 +56,6 @@
   --color-muted-foreground: #737685;
   --color-text-placeholder: #8c97a7;
   --color-text-disabled: #94a3b8;
-
-  
 
   --color-muted: #f1f3ff;
   --color-card: #ffffff;
